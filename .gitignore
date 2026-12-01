@@ -1,0 +1,6 @@
+# Dados do bootcamp não são versionados
+*.xlsx
+*.csv
+# Temporários do Power BI
+*.pbix.tmp
+.pbi/

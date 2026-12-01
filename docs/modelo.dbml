@@ -1,0 +1,132 @@
+// Fase 1 - Comercial | cole em https://dbdiagram.io/d
+Table cidades {
+  codigo_cidade int [pk]
+  cidade varchar
+  uf varchar
+  estado varchar
+  regiao varchar
+  latitude decimal
+  longitude decimal
+  populacao_aprox int
+}
+Table filiais {
+  codigo_filial int [pk]
+  nome varchar
+  nome_abreviado varchar
+  codigo_cidade int
+  regional varchar
+  cluster varchar
+  sabado_dia_util varchar
+  unidade_ativa varchar
+  data_inauguracao date
+  data_encerramento date
+}
+Table vendedores {
+  codigo_vendedor int [pk]
+  nome varchar
+  codigo_filial int [note: 'nao relacionar com filiais']
+  ativo bool
+}
+Table profissionais {
+  codigo_profissional int [pk]
+  nome varchar
+  especialidade varchar
+  codigo_filial int [note: 'nao relacionar com filiais']
+  ativo bool
+}
+Table calendario {
+  data date [pk]
+  ano int
+  mes_numero int
+  mes_nome varchar
+  mes_abreviado varchar
+  mes_ano varchar
+  ano_mes varchar
+  trimestre int
+  semana_do_ano int
+  dia int
+  dia_semana_numero int
+  dia_semana_nome varchar
+  fim_de_semana bool
+  feriado_nacional bool
+  nome_feriado_nacional varchar
+  dia_util bool
+}
+Table grupos_servico {
+  codigo_grupo_servico int [pk]
+  grupo_servico varchar
+}
+Table servicos {
+  codigo_servico int [pk]
+  servico varchar
+  codigo_grupo_servico int
+  valor_tabela decimal
+}
+Table vendas {
+  codigo_venda int [pk]
+  data date
+  codigo_filial int
+  codigo_cliente int
+  codigo_profissional int
+  codigo_vendedor int
+  codigo_usuario int
+  codigo_midia int
+  valor_bruto decimal
+  valor_desconto decimal
+  valor_liquido decimal
+  forma_pagamento varchar
+  cliente_novo varchar
+}
+Table itens_venda {
+  codigo_item_venda int [pk]
+  codigo_venda int
+  codigo_servico int
+  quantidade int
+  valor_unitario decimal
+  valor_total decimal
+}
+Table metas_valor {
+  codigo_meta_valor int [pk]
+  codigo_filial int
+  mes date
+  nivel varchar [note: 'Produto | Servico | Vendedor | Profissional']
+  codigo_grupo_servico int
+  codigo_servico int
+  codigo_vendedor int
+  codigo_profissional int
+  meta_valor decimal
+}
+Table metas_quantidade {
+  codigo_meta_quantidade int [pk]
+  codigo_filial int
+  mes date
+  nivel varchar [note: 'Produto | Servico | Vendedor | Profissional']
+  codigo_grupo_servico int
+  codigo_servico int
+  codigo_vendedor int
+  codigo_profissional int
+  meta_quantidade int
+}
+
+Ref: filiais.codigo_cidade > cidades.codigo_cidade
+Ref: vendas.codigo_filial > filiais.codigo_filial
+Ref: vendas.codigo_vendedor > vendedores.codigo_vendedor
+Ref: vendas.codigo_profissional > profissionais.codigo_profissional
+Ref: vendas.data > calendario.data
+Ref: itens_venda.codigo_venda > vendas.codigo_venda
+Ref: itens_venda.codigo_servico > servicos.codigo_servico
+Ref: servicos.codigo_grupo_servico > grupos_servico.codigo_grupo_servico
+
+Ref: metas_valor.codigo_filial > filiais.codigo_filial
+Ref: metas_valor.mes > calendario.data
+Ref: metas_valor.codigo_grupo_servico > grupos_servico.codigo_grupo_servico
+Ref: metas_valor.codigo_vendedor > vendedores.codigo_vendedor
+Ref: metas_valor.codigo_profissional > profissionais.codigo_profissional
+Ref: metas_valor.codigo_servico > servicos.codigo_servico // INATIVO no Power BI (usar TREATAS)
+
+Ref: metas_quantidade.codigo_filial > filiais.codigo_filial
+Ref: metas_quantidade.mes > calendario.data
+Ref: metas_quantidade.codigo_grupo_servico > grupos_servico.codigo_grupo_servico
+Ref: metas_quantidade.codigo_vendedor > vendedores.codigo_vendedor
+Ref: metas_quantidade.codigo_profissional > profissionais.codigo_profissional
+Ref: metas_quantidade.codigo_servico > servicos.codigo_servico // INATIVO no Power BI (usar TREATAS)
